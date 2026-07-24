@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Anniversary Celebration</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <section class="hero">
+        <span class="eyebrow">AUGUST 18, 2026</span>
+        <h1>HAPPY 8TH MY LOVE!</h1>
+        <p class="hero-copy">
+          Today marks another beautiful milestone in our story. Eight years
+          together and my heart still chooses you every single day.
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="itinerary.html">View Itinerary</a>
+          <a class="btn primary" href="gallery.html">Gallery</a>
+          <button class="btn secondary" id="surpriseBtn" type="button">
+            Click to View Surprise
+          </button>
+        </div>
+      </section>
+
+      <section class="content-grid" id="letter" aria-live="polite">
+        <article class="card accent surprise-card" id="surpriseCard">
+          <p class="letter-text">
+            To my love,
+            <br /><br />
+            Eight years with you have felt like a beautiful dream made of love,
+            laughter, tears, growth, and countless unforgettable memories. Every
+            chapter with you has been a gift, and every day I am reminded how
+            lucky I am to call you my person.
+            <br /><br />
+            Thank you for the patience, the comfort, the joy, and the way you
+            make ordinary moments feel magical. I still choose you in every way,
+            in every season, and in every lifetime I could imagine. You are my
+            home, my favorite place, and the sweetest part of my story.
+            <br /><br />
+            I love you more than words can say. Happy 8th anniversary, my love.
+            Here’s to forever, to more adventures, and to a love that keeps
+            growing stronger every year.
+          </p>
+        </article>
+      </section>
+
+      <script>
+        const loader = document.getElementById("pageLoader");
+        const button = document.getElementById("surpriseBtn");
+        const card = document.getElementById("surpriseCard");
+
+        const revealPage = () => {
+          if (loader) {
+            loader.classList.add("hide");
+            setTimeout(() => {
+              loader.remove();
+            }, 700);
+          }
+        };
+
+        if (document.readyState === "complete") {
+          revealPage();
+        } else {
+          window.addEventListener("load", revealPage);
+        }
+
+        if (button && card) {
+          button.addEventListener("click", () => {
+            card.classList.add("show");
+            button.textContent = "TADAAA!";
+            button.disabled = true;
+          });
+        }
+      </script>
+    </div>
+  </body>
+</html>
